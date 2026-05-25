@@ -1,0 +1,33 @@
+name: Preprocess Dataset
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  preprocess:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run preprocessing
+        run: python preprocessing/automate_Ismail_Fatih_Raihan.py
+
+      - name: Commit processed dataset
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: "Update preprocessed dataset"
+          file_pattern: "preprocessing/breast_cancer_preprocessing/*.csv preprocessing/breast_cancer_preprocessing/*.json breast_cancer_raw/*.csv"
